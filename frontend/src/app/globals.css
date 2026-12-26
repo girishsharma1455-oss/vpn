@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #0f1419;
+  --color-surface: #171e26;
+  --color-surface-raised: #1e2731;
+  --color-border: #26313d;
+  --color-border-strong: #344354;
+  --color-ink: #e8eef3;
+  --color-ink-muted: #8fa1b3;
+  --color-signal: #3b82a6;
+  --color-signal-hover: #4a94ba;
+  --color-live: #2e9e7a;
+  --color-danger: #d15b5b;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flowForward {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes flowReverse {
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+
+.tunnel-flow {
+  animation: flowForward 3.2s linear infinite;
+}
+
+.tunnel-flow-reverse {
+  animation: flowReverse 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
